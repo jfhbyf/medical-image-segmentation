@@ -1,0 +1,173 @@
+{
+  "model_name": "Attention U-Net (ISIC 2017 skin lesion segmentation)",
+  "architecture": "AttentionUNet(base=32)",
+  "checkpoint": "outputs/exp3_best.pth",
+  "onnx_file": "outputs/attention_unet.onnx",
+  "opset_version": 17,
+  "inputs": [
+    {
+      "name": "input",
+      "shape": [
+        "batch_size",
+        3,
+        "height",
+        "width"
+      ],
+      "dtype": "float32",
+      "note": "height и width должны быть кратны 16 (например 96x96 или 128x128)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "logits",
+      "shape": [
+        "batch_size",
+        1,
+        "height",
+        "width"
+      ],
+      "dtype": "float32",
+      "note": "сырые логиты; для получения маски применить sigmoid и порог 0.5"
+    }
+  ],
+  "preprocessing": {
+    "resize": "96x96 (или кратно 16)",
+    "color_space": "RGB",
+    "scale": "pixel / 255.0",
+    "normalization_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalization_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "tensor_layout": "NCHW"
+  },
+  "postprocessing": {
+    "activation": "sigmoid",
+    "threshold": 0.5,
+    "mask_values": {
+      "0": "background",
+      "1": "lesion"
+    }
+  },
+  "size_fp32_mb": 29.95,
+  "equivalence": [
+    {
+      "shape": [
+        1,
+        3,
+        96,
+        96
+      ],
+      "max_abs_diff_logits": 5.01e-06,
+      "max_abs_diff_probs": 1.13e-06,
+      "passed_logits_1e-3": true,
+      "passed_probs_1e-4": true
+    },
+    {
+      "shape": [
+        2,
+        3,
+        96,
+        96
+      ],
+      "max_abs_diff_logits": 4.17e-06,
+      "max_abs_diff_probs": 9.5e-07,
+      "passed_logits_1e-3": true,
+      "passed_probs_1e-4": true
+    },
+    {
+      "shape": [
+        4,
+        3,
+        96,
+        96
+      ],
+      "max_abs_diff_logits": 3.87e-06,
+      "max_abs_diff_probs": 9.5e-07,
+      "passed_logits_1e-3": true,
+      "passed_probs_1e-4": true
+    },
+    {
+      "shape": [
+        8,
+        3,
+        96,
+        96
+      ],
+      "max_abs_diff_logits": 7.69e-06,
+      "max_abs_diff_probs": 1.76e-06,
+      "passed_logits_1e-3": true,
+      "passed_probs_1e-4": true
+    },
+    {
+      "shape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "max_abs_diff_logits": 1.67e-06,
+      "max_abs_diff_probs": 1.6e-07,
+      "passed_logits_1e-3": true,
+      "passed_probs_1e-4": true
+    }
+  ],
+  "latency_cpu_fp32": {
+    "batch_1": {
+      "input_shape": [
+        1,
+        3,
+        96,
+        96
+      ],
+      "warmup": 10,
+      "runs": 50,
+      "p50_ms": 58.88,
+      "p95_ms": 89.08,
+      "p99_ms": 98.0,
+      "mean_ms": 67.73
+    },
+    "batch_8": {
+      "input_shape": [
+        8,
+        3,
+        96,
+        96
+      ],
+      "warmup": 5,
+      "runs": 20,
+      "p50_ms": 475.34,
+      "p95_ms": 700.08,
+      "p99_ms": 720.74,
+      "mean_ms": 536.92
+    }
+  },
+  "quantization": {
+    "applied": true,
+    "int8_file": "outputs/attention_unet_int8.onnx",
+    "size_fp32_mb": 29.95,
+    "size_int8_mb": 7.61,
+    "compression_ratio": 3.94,
+    "max_abs_diff_probs_vs_fp32": 0.33422,
+    "latency_bs1_int8": {
+      "input_shape": [
+        1,
+        3,
+        96,
+        96
+      ],
+      "warmup": 10,
+      "runs": 50,
+      "p50_ms": 38.57,
+      "p95_ms": 44.82,
+      "p99_ms": 54.85,
+      "mean_ms": 39.91
+    },
+    "note": "Статическая QDQ-квантизация (QUInt8 активации, QInt8 веса) с калибровкой на 16 тестовых изображениях"
+  }
+}

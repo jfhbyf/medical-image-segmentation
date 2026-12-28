@@ -1,0 +1,11 @@
+﻿fastapi
+uvicorn[standard]
+onnxruntime
+numpy
+pillow
+pydantic
+python-multipart
+streamlit
+requests
+pytest
+httpx

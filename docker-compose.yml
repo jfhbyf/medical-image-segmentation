@@ -1,0 +1,18 @@
+﻿services:
+  api:
+    build: .
+    container_name: isic-api
+    ports:
+      - "8000:8000"
+    command: uvicorn webapp.api:app --host 0.0.0.0 --port 8000
+
+  ui:
+    build: .
+    container_name: isic-ui
+    environment:
+      - API_URL=http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    command: streamlit run webapp/ui.py --server.address 0.0.0.0 --server.port 8501

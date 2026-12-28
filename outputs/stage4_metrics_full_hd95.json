@@ -1,0 +1,51 @@
+{
+  "dice": {
+    "mean": 0.875,
+    "ci95_low": 0.8603,
+    "ci95_high": 0.889,
+    "std": 0.1218
+  },
+  "iou": {
+    "mean": 0.7938,
+    "ci95_low": 0.7753,
+    "ci95_high": 0.8094,
+    "std": 0.1507
+  },
+  "sensitivity": {
+    "mean": 0.9023,
+    "ci95_low": 0.8862,
+    "ci95_high": 0.9162,
+    "std": 0.1292
+  },
+  "specificity": {
+    "mean": 0.9726,
+    "ci95_low": 0.9666,
+    "ci95_high": 0.9776,
+    "std": 0.0465
+  },
+  "hd95": {
+    "mean_px": 7.3017,
+    "median_px": 3.6056,
+    "std_px": 8.9535,
+    "ci95_low_px": 6.3578,
+    "ci95_high_px": 8.354,
+    "n_images": 275,
+    "empty_prediction_count": 0,
+    "empty_ground_truth_count": 0,
+    "unit": "pixels on 96x96 masks",
+    "boundary": "4-connected binary erosion",
+    "symmetric_definition": "maximum of the two directed 95th-percentile surface distances",
+    "empty_mask_policy": "if exactly one mask is empty, the image diagonal is used as a finite penalty"
+  },
+  "pixel_counts": {
+    "tp": 442569,
+    "fp": 51640,
+    "fn": 74427,
+    "tn": 1965764
+  },
+  "pixel_accuracy": 0.9503,
+  "auc": {
+    "roc_auc_pixel_sub": 0.9694,
+    "pr_auc_pixel_sub": 0.4816
+  }
+}
